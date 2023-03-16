@@ -11,11 +11,11 @@ A typical package with chip at it's center is shown below. the connections from 
 ![image](https://user-images.githubusercontent.com/39756072/225573653-f6788a6f-b5d1-41b9-a047-e985aaea36ad.png)
 
 Some important terminologies for chip components:
-Pads: Through which you can transfer the signal in/out of chip.
-Core: Core of chip where all logic are placed.
-Foundary IPs (Intellectual Properties): Like SRAM, DAC, ADC, PIL etc.
-Macros: These are digital logics.
-Die: Size of the whole chip.
+1. Pads: Through which you can transfer the signal in/out of chip.
+2. Core: Core of chip where all logic are placed.
+3. Foundary IPs (Intellectual Properties): Like SRAM, DAC, ADC, PIL etc.
+4. Macros: These are digital logics.
+5. Die: Size of the whole chip.
 
 If we zoom in the chip in previous image, it will look something like this
 
