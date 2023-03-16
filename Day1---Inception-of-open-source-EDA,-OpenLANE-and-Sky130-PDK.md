@@ -121,7 +121,13 @@ Well earlier only 2 components used to be opensource, and PDKs are not used to b
 
 In 2020, Skywater 130nm open-pdk was introduced by Google and skywater, enabling complete ASIC design process to be open-source. One famous example of 130nm chip is Intel pentium 4.
 
-Sky-130 nm tech node, despite being old; is still in use because of two main reasons:
+Though 130nm is old technology, but it is still used because of two main reasons:
 
-Several applications don't need faster, advanced nodes. 130nm process has good enough performance to fit such applications. A pipelined version of RV32i CPU can achieve GHz clock.
-130nm fabrication process is cheaper compared to advanced nodes.
+1. Several applications don't need faster, advanced nodes.
+
+2. Cheap fabrication process for 130nm.
+
+ASIC flow objective is conversion of RTL to GDSII. Also, called as automated PnR and/or physical implementation.
+
+
+## 1.2.2 Simplified RTL2GDS flow
