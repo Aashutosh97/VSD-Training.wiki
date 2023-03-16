@@ -178,5 +178,39 @@ Let's discuss each of these steps in detail:
 
 ![image](https://user-images.githubusercontent.com/39756072/225605456-da762325-9441-43b9-b585-67ea43a61c6b.png)
 
-**Floor and Power Planning**
+**2. Floor and Power Planning**
+
+* Objective of this step is to plan the silicon area and create robust power distribution network.
+
+* Chip floor planning --> Partition the chip die between different system building blocks and place the I/O pads.
+
+![image](https://user-images.githubusercontent.com/39756072/225608659-62d588db-769b-4b1b-be44-24c1f1c328d6.png)
+
+* Macro floor planning --> Definitions of dimensions, pin, locations and rows.
+
+![image](https://user-images.githubusercontent.com/39756072/225608744-6c7eb831-530a-4729-8f08-7e37f9ba615e.png)
+
+* Power planning --> Power network constructed. Typically multiple VDD and GND pins.
+
+* Power pins are connected to all components through power rings, power straps (horizontal and vertical). Such structures of power rings and power straps are meant to reduce resistance, hence IR drop. Also they help to address EM problem.
+
+![image](https://user-images.githubusercontent.com/39756072/225608850-91855924-12bc-423e-9ecc-df369471ba58.png)
+
+* Typically, power distribution network uses upper metal layers as they are thicker and offer lower resistance.
+
+**3. Placement**
+
+* Place the cells on floorplan rows, aligned with the sites.
+
+![image](https://user-images.githubusercontent.com/39756072/225609634-b48da714-7853-43f1-b8e5-0b585391ba8b.png)
+
+* Placement happens in 2 steps, first global placement takes place and then detailed placement take place.
+
+* Global placement --> It tries to find optimal placement for all the cells. Such positions are not necessarily legal (so cells may overlap or go off rows).
+
+![image](https://user-images.githubusercontent.com/39756072/225609848-c8ebf491-a273-456e-aa3c-a455a45e77ac.png)
+
+* Detailed placement --> Position obtained from global placement are altered to make them legal.
+
+![image](https://user-images.githubusercontent.com/39756072/225609955-6d8f2f3e-9d2c-4d9c-a3d8-983e86627a3b.png)
 
