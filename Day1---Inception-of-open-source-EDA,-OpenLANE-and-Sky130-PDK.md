@@ -328,7 +328,7 @@ RTL synthesis step done by Yosys. In this step Yosys transform the HDL/verilog c
 
     > Clock Tree Synthesis (CTS)
 
-    >Routing : Global and Detailed.
+    > Routing : Global and Detailed.
 
 **Logic Equivalence Check** --> Every time a netlist is modified (example by CTS or post route optimization), it must be checked for functionality against the gate level netlist post synthesis.
 
@@ -359,3 +359,96 @@ OpenLANE adds a fake antenna diode next to all cells after placement. Antenna ch
     2. DRC checks --> By Magic
 
     3. LVS checks --> By Magic and Netgen
+
+
+***
+
+***
+
+# 1.3 Get familiar to open-source EDA tools
+
+## 1.3.1 OpenLANE Directory structure in detail
+
+Directory structure:
+
+![image](https://user-images.githubusercontent.com/39756072/225644215-e539bed6-e94f-4ba4-b9b8-517f42f7b807.png)
+
+Invoke the tool always in openlane directory only.
+
+pdk directory contain all pdk files.
+
+![image](https://user-images.githubusercontent.com/39756072/225644502-a3fec0a7-2317-4676-ace9-a3724f3bc9df.png)
+
+## 1.3.2 Design preparation step
+
+Invoke the tool in following directory using following steps:
+
+    1. docker
+
+    2. ./flow.tcl -interactive
+
+    3. package require openlane 0.9
+
+    4. prep -design picorv32a
+
+        > This step will prep your design picorv32a and read it's config file and keep it ready.
+
+![image](https://user-images.githubusercontent.com/39756072/225645638-fe6a501c-2265-4bb7-a448-53de53157039.png)
+
+Design directory:
+
+![image](https://user-images.githubusercontent.com/39756072/225642885-088201dd-1782-400b-a183-fc92b523ccd8.png)
+
+Run directory (after doing design prep step):
+
+![image](https://user-images.githubusercontent.com/39756072/225642944-9dbc42ac-ba68-4a45-b21e-039bdcd6cb2f.png)
+
+## 1.3.3 Review files after design prep and run synthesis
+
+![image](https://user-images.githubusercontent.com/39756072/225646752-f160f9a8-8ce2-4bfa-a23e-41124a98157e.png)
+
+This contain merged.lef file.
+
+config.tcl contains all the settings applied to current run.
+
+![image](https://user-images.githubusercontent.com/39756072/225647833-a5fbc27e-44be-4aea-a82e-dd7489afe189.png)
+
+**Running synthesis** --> After preparing the design type the command "run_synthesis" to run the synthesis.
+
+## 1.3.5 Steps to characterize synthesis results
+
+Output synthesis netlist can be seen in following directory:
+
+![image](https://user-images.githubusercontent.com/39756072/225648637-a61fc39b-1149-4e57-8bc9-76c01eb3ce74.png)
+
+Snippet of netlist:
+
+![image](https://user-images.githubusercontent.com/39756072/225648722-63be7a4d-88bb-4c81-b13d-65f50b9cd8ae.png)
+
+Reports directory structure inside your run directory looks like this: 
+
+![image](https://user-images.githubusercontent.com/39756072/225648860-93733acd-649a-4679-b578-0191f73df7d6.png)
+
+It has separate directory for each run step. We will now look into synthesis results.
+
+![image](https://user-images.githubusercontent.com/39756072/225648999-6d92e15e-9228-4397-9e52-a9e877a0e68a.png)
+
+If we look inside 1-yosys_pre.stat
+
+Cell stats after yosys but before ABC, it will not ahve cell selection and only have models of cell like "$_AND_", indicating that an AND cell will be picked for this.
+
+![image](https://user-images.githubusercontent.com/39756072/225649442-135196d2-8d19-4aee-a255-ee4196f8f687.png)
+
+After ABC is done the cell stats look like this, with actual liberty cell names and area is printed in the end:
+
+![image](https://user-images.githubusercontent.com/39756072/225650873-84e44a94-89af-47f6-8efd-9e80315f210e.png)
+
+STA check after synthesis:
+
+![image](https://user-images.githubusercontent.com/39756072/225650122-700f642e-fe81-46c2-a408-786fb3214135.png)
+
+Here tns and wns are very negative.
+
+When we go and check actual STA reports it was seen that all 67 paths are failing in the report.
+
+![image](https://user-images.githubusercontent.com/39756072/225650310-b9a24fc6-97ff-4c8f-9e83-f2051fba9ddf.png)
