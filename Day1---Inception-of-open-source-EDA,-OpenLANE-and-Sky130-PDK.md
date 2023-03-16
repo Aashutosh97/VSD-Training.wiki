@@ -178,6 +178,8 @@ Let's discuss each of these steps in detail:
 
 ![image](https://user-images.githubusercontent.com/39756072/225605456-da762325-9441-43b9-b585-67ea43a61c6b.png)
 
+
+
 **2. Floor and Power Planning**
 
 * Objective of this step is to plan the silicon area and create robust power distribution network.
@@ -198,6 +200,8 @@ Let's discuss each of these steps in detail:
 
 * Typically, power distribution network uses upper metal layers as they are thicker and offer lower resistance.
 
+
+
 **3. Placement**
 
 * Place the cells on floorplan rows, aligned with the sites.
@@ -214,3 +218,144 @@ Let's discuss each of these steps in detail:
 
 ![image](https://user-images.githubusercontent.com/39756072/225609955-6d8f2f3e-9d2c-4d9c-a3d8-983e86627a3b.png)
 
+
+
+**4. Clock tree Synthesis (CTS)**
+
+* Clock tree routing before signal routing is done.
+
+* It is done to deliver the clock to all sequential elements with minimum skew (ideally zero but it is hard to achieve). [Note: Skew is arrival of clock at different components at different time]
+
+* Usually a H-tree, X-tree or fish-bone structure.
+
+![image](https://user-images.githubusercontent.com/39756072/225618233-88532721-8636-44d7-be86-75ee3fe49bf0.png)
+
+
+
+**5. Routing**
+
+* Implement the interconnect using the available metal layers.
+
+* Uses available metal layers defined in PDK.
+
+* For each metal layer, PDK defines thickness, pitch, vias, minimum length etc.
+
+![image](https://user-images.githubusercontent.com/39756072/225619278-d904b45c-6abd-4aa0-91cb-7387646464c4.png)
+
+* Lowest layer --> used for local interconnect layer
+
+* Metal tracks form a routing grid which is very huge, so it is done in 2 steps, i.e, Global routing and Detailed routing.
+
+* Global routing --> Generates routing guides. It uses coarse grain grids.
+
+* Detailed routing --> Uses fine grain girds. It uses the routing guides to implement the actual wiring.
+
+
+
+**6. SignOff**
+
+* It have 2 different types of verification process, i.e, Physical verification and Timing verification
+
+* Physical Verification
+
+    > Design Rule Checking (DRC) --> We check that design honors all design rules.
+
+    > Layout vs. Schematic (LVS) --> Make sure that final layout matches the gate level netlist.
+
+* Timing Verification
+
+    > Static Timing Analysis (STA) --> To make sure all timing constraints are met and signal will run at designated clock frequency.
+
+
+***
+
+## 1.2.3 Introduction to OpenLANE and strive chipset
+
+There are certain challenges when using open source EDA tools such as, tool qualification, tool calibration or missing tools for some of the intermediate steps.
+
+OpenLANE tool tackles the above problem as it provides a streamline flow for open source tapeout experiment.
+
+striVe is an example of open everything SoCs, i.w, open PDK, open EDA and open RTL.
+
+![image](https://user-images.githubusercontent.com/39756072/225621759-2103c912-2acc-4601-9d5f-ddb7067f89b7.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225621866-226b546e-58db-448b-92f1-a91b73bd5c08.png)
+
+In the above image we can see different chips in striVe family and their features.
+
+Main goal of an open source ASIC FLow is to produce a clean GDSII with no human intervention.
+
+By clean we mean that:
+
+   > No LVS Violations
+
+   > No DRC Violations
+
+   > No Timing Violations
+
+
+***
+
+## 1.2.4 Introduction to OpenLANE detailed ASIC design flow
+
+OpenLANE contains many open source tools such as yosys, ABC, openROAD, KLayout, QFlow etc.
+
+![image](https://user-images.githubusercontent.com/39756072/225636080-b7849208-df62-41a7-9035-e6156e4e71f6.png)
+
+RTL synthesis step done by Yosys. In this step Yosys transform the HDL/verilog code into logic circuit which in turn converted to standard cells by ABC.
+
+**Synthesis Exploration** --> It is used to generate reports and plots to see how different synthesis strategy can affect delay and area of the designs.
+
+![image](https://user-images.githubusercontent.com/39756072/225633288-f8fc48d3-8e15-4382-874a-542f98bc6dbd.png)
+
+**Design exploration** --> Used to generate reports that gives multiple metrics and also tells the total violations. This utility also used in running regressions on multiple designs and then compare the results with best known results.
+
+![image](https://user-images.githubusercontent.com/39756072/225634325-f166f9e8-6bff-42fb-abcd-782a68fefa69.png)
+
+**Design for test (DFT)** --> We insert scan chains so that it can be used for testing after fabrication. It is done by fault tool inside OpenLANE.
+
+![image](https://user-images.githubusercontent.com/39756072/225634784-06e7eac1-dfaa-4a20-8c08-ac03c5f1a06b.png)
+
+**Physical Implementation** --> Also called as automated PnR (Place and Route). It includes:
+    
+    > Floor/Power Planning
+
+    > End Decoupling Capacitors and Tap cell insertion
+
+    > Placement : Global and Detailed
+
+    > Post placement Optimization
+
+    > Clock Tree Synthesis (CTS)
+
+    >Routing : Global and Detailed.
+
+**Logic Equivalence Check** --> Every time a netlist is modified (example by CTS or post route optimization), it must be checked for functionality against the gate level netlist post synthesis.
+
+**Dealing with Antenna Rules Violation**
+
+When a metal wire segment is fabricated and it is long enough, it can act as antenna. If charge gets accumulated on it, it can damage our transistor during fabrication. So, length of wire must be limited, this is the job of router. 
+
+![image](https://user-images.githubusercontent.com/39756072/225639132-370eb8e9-c898-4309-85db-90eef1cfdd6a.png)
+
+If the router fails to do so, there are two solutions :
+
+    1. Bridging : Attaches a higher layer intermediary.
+        
+![image](https://user-images.githubusercontent.com/39756072/225639629-43bc7b86-b5ea-49b3-881e-38827b64bc08.png)
+
+    2. Adding Antenna diode next to this affected long wire, these usually take away the charges.
+
+![image](https://user-images.githubusercontent.com/39756072/225639809-3fa8f242-d156-4161-85b7-6061ad637b09.png)
+
+OpenLANE adds a fake antenna diode next to all cells after placement. Antenna checks are done routed layout using Magic (another tool in OpenLANE). Fake antenna cells are replaced with real antenna cells for cells next to antenna violation pin from the SCL (standard cell library).
+
+![image](https://user-images.githubusercontent.com/39756072/225640635-0b5311a5-2633-4e8e-bdf4-7019dacd116f.png)
+
+**SignOff** --> It includes:
+
+    1. STA --> First RC extraction is done to generate SPEF file from DEF. Then STA is run using OpenSTA (tool in OpenLANE)
+
+    2. DRC checks --> By Magic
+
+    3. LVS checks --> By Magic and Netgen
