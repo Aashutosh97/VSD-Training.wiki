@@ -33,7 +33,11 @@ In above image, ADC, DAC, PIL and SRAM are all IPs. Whereas SPI and RISC SOC are
 ## Introduction to RISC-V
 
 RISC-V is an open instruction set architecture (ISA). We can communicate with the computer through this.
+
+
 A computer code (C-code generally) is first converted to corresponding assembly language code, i.e, Hexadecimal code conversion. Which in turn converted to Machine Language, that is, language of 0's and 1's. This digital language of 0.s and 1.s is understood by the computer.
+
+
 A hardware descriptive language (HDL) or RTL code (Generally in VHDL or verilog code) act as an intermediate step between this conversion. THis HDL/verilog code implements the RISC-V architecture, from which we can create a corresponding Layout.
 
 ![image](https://user-images.githubusercontent.com/39756072/225578077-05d32846-3084-4fcf-918d-b79953f8d97c.png)
