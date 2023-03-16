@@ -1,6 +1,6 @@
-# How to talk to computers
+# 1.1 How to talk to computers
 
-## Introduction to QFN-48 Package, chip, pads, core, die and IPs
+## 1.1.1 Introduction to QFN-48 Package, chip, pads, core, die and IPs
 
 A typical board can be depicted using below image. The main Processor/SoC coordinates with other peripheries around it, like, JTAG-UART, ROM, ADC, SDRAM etc.
 
@@ -28,19 +28,100 @@ Example of a sample RISC-V chip with all the components in core placed.
 In above image, ADC, DAC, PIL and SRAM are all IPs. Whereas SPI and RISC SOC are macros.
 
 
+***
 
 
-## Introduction to RISC-V
+
+## 1.1.2 Introduction to RISC-V
 
 RISC-V is an open instruction set architecture (ISA). We can communicate with the computer through this.
 
 
-A computer code (C-code generally) is first converted to corresponding assembly language code, i.e, Hexadecimal code conversion. Which in turn converted to Machine Language, that is, language of 0's and 1's. This digital language of 0.s and 1.s is understood by the computer.
+A computer code (C-code generally) is first converted to corresponding assembly language code, i.e, Hexadecimal code conversion. Which in turn converted to Machine Language, that is, language of 0's and 1's. This digital language of 0's and 1's is understood by the computer.
 
 
-A hardware descriptive language (HDL) or RTL code (Generally in VHDL or verilog code) act as an intermediate step between this conversion. THis HDL/verilog code implements the RISC-V architecture, from which we can create a corresponding Layout.
+A hardware descriptive language (HDL) or RTL code (Generally in VHDL or verilog code) act as an intermediate step between this conversion. This HDL/verilog code implements the RISC-V architecture, from which we can create a corresponding Layout.
 
 ![image](https://user-images.githubusercontent.com/39756072/225578077-05d32846-3084-4fcf-918d-b79953f8d97c.png)
 
 
 So, in simple terms it is basically Architecture --> RTL --> Layout
+
+***
+
+
+
+## 1.1.3 From Software Applications to Hardware
+
+The software applications in our computer are actually implemented by the hardware sitting in our CPUs.
+
+The system software converts the application commands into binary language which are to be read by our hardware.
+
+There are 3 main components of system software:
+1. OS
+    > Handles IO operation.
+
+    > Allocate memory for the task.
+
+    > It converts application software to assembly language program and finally to binary language program
+
+    > Low level functions in C/C++ are output of this.
+2. Compiler
+    > The low level functions are input to compiler.
+
+    > Compiler converts these codes into instructions (.exe file).
+
+    > Depending on the hardware, suitable language is used in instructions.
+3. Assembler
+    > Converts instructions to binary language, which is then given to hardware.
+
+    > Architecture is converted to HDL/verilog after assembler.
+
+    > We get RTL at this stage
+
+    > After synthesis, we get synthesized netlist and do PnR to get layout.
+
+![image](https://user-images.githubusercontent.com/39756072/225591483-0a3e3715-a2d0-4ba2-b812-f337f06e4bf1.png)
+
+
+***
+
+***
+
+# 1.2 SoC design and OpenLANE
+
+## 1.2.1 Introduction to all components of open-source digital ASIC design
+
+ASIC design stands for Application specific integrated circuit. Various components of ASIC design are:
+1. HDL: It is the RTL code in VHDL/verilog language. It contains functionality of the design.
+2. EDA tools: CAD tools used for Electronic Design Automation (EDA). Consists of simulation softwares.
+3. PDK data: Process Design Kits. Contains information to manufacture correct technology.
+
+**PDK (Process Design Kits)**
+
+    > These act as interface between FAB and the designers.
+
+    > PDKs are collection of files used to model a fabrication process for the EDA tools used to design an IC.
+
+    > It contains different types of information like:
+
+        > 1. Process design rules (DRC, LVS, PEX)
+
+        > 2. Device models
+
+        > 3. Standard cell libraries
+
+        > 4. I/O libraries etc.
+
+So are the 3 major components of ASIC design open source?
+
+![image](https://user-images.githubusercontent.com/39756072/225598143-38f63bae-6039-4739-8843-fd289368664f.png)
+
+Well earlier only 2 components used to be opensource, and PDKs are not used to be open sourced.
+
+In 2020, Skywater 130nm open-pdk was introduced by Google and skywater, enabling complete ASIC design process to be open-source. One famous example of 130nm chip is Intel pentium 4.
+
+Sky-130 nm tech node, despite being old; is still in use because of two main reasons:
+
+Several applications don't need faster, advanced nodes. 130nm process has good enough performance to fit such applications. A pipelined version of RV32i CPU can achieve GHz clock.
+130nm fabrication process is cheaper compared to advanced nodes.
