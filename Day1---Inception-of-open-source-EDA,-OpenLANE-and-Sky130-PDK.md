@@ -130,4 +130,53 @@ Though 130nm is old technology, but it is still used because of two main reasons
 ASIC flow objective is conversion of RTL to GDSII. Also, called as automated PnR and/or physical implementation.
 
 
+***
+
 ## 1.2.2 Simplified RTL2GDS flow
+
+Main steps in basic RTL2GDS flow are given below:
+
+1. Synthesis
+
+2. Floor/Power planning
+
+3. Placement
+
+4. CTS
+
+5. Routing
+
+6. Signoff
+
+GSDII format is needed for tapeout by foundaries.
+
+![image](https://user-images.githubusercontent.com/39756072/225603644-78d5222b-ea8f-4bd2-8c4f-ac5c2f83b150.png)
+
+Let's discuss each of these steps in detail:
+
+**1. Synthesis**
+
+* Converts RTL to a circuit out of components from the standard cell library (SCL).
+
+* Synthesized (gate level) netlist is functionally equivalent to RTL.
+
+![image](https://user-images.githubusercontent.com/39756072/225605343-5b476c2e-3ced-4b3f-9ad8-c92c2a9767f7.png)
+
+* 'Standard Cells' have regular layout.
+
+* Different views and models of standard cells are:
+
+    > Electrical --> Contain delay and power models (liberty view)
+
+    > HDL --> Behavioral view
+
+    > SPICE --> CDL view of cells
+
+    > Detailed view --> GDS view
+
+    > Abstract view --> LEF view
+
+![image](https://user-images.githubusercontent.com/39756072/225605456-da762325-9441-43b9-b585-67ea43a61c6b.png)
+
+**Floor and Power Planning**
+
