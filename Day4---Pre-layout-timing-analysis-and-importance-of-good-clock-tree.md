@@ -162,7 +162,7 @@ We did not do timing ECO as our tns and wns are zero.
 
 # 4.3 Clock tree synthesis TritonCTS and signal integrity.
 
-## 4.3.3  Lab steps to run CTS using TritonCTS
+## 4.3.3  Lab steps to run CTS using TritonCTS and verify verify CTS runs
 
 ![image](https://user-images.githubusercontent.com/39756072/225984985-6e4998a8-5946-48d1-9801-7f898c7fb4d1.png)
 
@@ -192,5 +192,52 @@ Typical lib snapshot:
 
 ![image](https://user-images.githubusercontent.com/39756072/225985823-6e28d089-989f-4da2-a5ea-3af1714fe697.png)
 
-## 4.3.4 Lab steps to verify CTS runs
+# Timing Analysis with real clocks using OpenSTA
 
+## Lab steps to analyze timing with real clocks using oepnSTA
+
+![image](https://user-images.githubusercontent.com/39756072/225986645-f7da3a47-ea63-439f-9d96-6caf1c864a9a.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225986661-a5c5f026-984d-4d8b-a0ee-0088a0468175.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225986704-96e50344-0ac7-4002-8813-073018fb2797.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225986744-556fa671-c681-4767-b00e-89b74349210d.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225986751-9628d80c-0546-47fa-8f64-a956544b1dee.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225986771-79bdf776-d696-4545-96a8-d752c8d25029.png)
+
+Mostly clkbuf_1 used as clock buffers.
+
+![image](https://user-images.githubusercontent.com/39756072/225986923-8e2a6a52-53af-473d-b70e-6fe3d0fa2531.png)
+
+HOLD SLACK: -0.0115 slack (VIOLATED)
+
+SETUP SLACK: 5.3783 slack (MET)
+
+Remove the clkbuf_1 from buffer list and again rerun
+
+![image](https://user-images.githubusercontent.com/39756072/225987128-be8965d3-064c-4653-999f-f2056625a758.png)
+
+run_cts will error out as DEF is not changed
+
+![image](https://user-images.githubusercontent.com/39756072/225987313-652e0219-1bc4-483a-afc1-e68820c19da7.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225987449-0f684781-bc62-4da6-b320-a95f4f653100.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225987475-2667465c-5426-4749-9a8c-33443f29d588.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225987489-92521f19-6615-4203-83c9-eb2716a4eb69.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225987501-f5175e56-0bbd-4651-b1da-c0fee50cc278.png)
+
+Slacks are met in standalone STA run.
+
+Now, majority of clock buffers are clkbuf_2
+
+![image](https://user-images.githubusercontent.com/39756072/225987629-c82d2a1b-1ac3-494d-b6d4-42f099116911.png)
+
+Skew is reported as follows:
+
+![image](https://user-images.githubusercontent.com/39756072/225987647-26afaf03-4fd8-47d6-87c3-ea995aa994f7.png)
