@@ -112,20 +112,31 @@ Selecting pmos and nmos layer.
 
 ![image](https://user-images.githubusercontent.com/39756072/225843482-054786f9-a6cf-4490-96d6-2fa6b92c031a.png)
 
-SPICE simulation:
+***
 
+***
+
+# 3.2 Inception of layout and CMOS fabrication process
 
 ***
 
 ***
 
-# Inception of layout and CMOS fabrication process
+# 3.3 Sky130 Tech File Labs
 
-***
+**SPICE simulation**
 
-***
+SPICE file:
 
-# Sky130 Tech File Labs
+![image](https://user-images.githubusercontent.com/39756072/225843659-9c0c346f-96ac-4ae5-b0ea-dde93c321f50.png)
+
+Earlier load was 0.24fF, so there were some spikes.
+
+![image](https://user-images.githubusercontent.com/39756072/225843833-316efe2c-9f48-43ab-92f3-85e70a6d8192.png)
+
+Changing the load to 2fF. Now waveform more crisp.
+
+![image](https://user-images.githubusercontent.com/39756072/225843917-dcb919d8-f0aa-4d16-a4b9-5b1fcd1ae6b4.png)
 
 ***
 
