@@ -118,6 +118,90 @@ Selecting pmos and nmos layer.
 
 # 3.2 Inception of layout and CMOS fabrication process
 
+## 3.2.1 Create Active regions
+
+**STEP 1: Selecting a substrate**
+
+All elements of a chip is fabricated on a substrate. There are certain properties we look for while choosing a substrate. A p-type silicon substrate have properties like:
+
+    > High resistivity
+
+    > Doping level -> Substrate doping should be less than well doping
+
+    > Orientation -> 100
+
+![image](https://user-images.githubusercontent.com/39756072/225847314-3ddcf4e0-2eb7-483d-a011-9dbd396e64b8.png)
+
+**STEP 2: Creating active region for transistors**
+
+Active regions are pockets in which pmos and noms are created.
+
+Some important terms:
+
+1. Photoresist --> Like a camera film on which we are going to do some process
+
+2. Mask --> No chemical reaction take place to region which is under mask when exposed to UV light.
+
+We take substrate. Add SiO2 layer, then add Si3N4 layer. Add photoresist layer and create masks (This red region is mask).
+
+![image](https://user-images.githubusercontent.com/39756072/225847890-6eac826d-8634-46c1-9431-d5840303510c.png)
+
+Result of above is:
+
+![image](https://user-images.githubusercontent.com/39756072/225848265-dfd1f95a-f15a-4750-b21b-3907dbf0133e.png)
+
+Now, we remove the masks
+
+![image](https://user-images.githubusercontent.com/39756072/225848386-5cfc037f-cb61-4cfd-8b93-034888862403.png)
+
+And we will remove the Si3N4 layer also.
+
+![image](https://user-images.githubusercontent.com/39756072/225848504-02e0cb83-74f8-4aa0-90c3-ae02d4b729b1.png)
+
+And finally photoresist is chemically removed.
+
+![image](https://user-images.githubusercontent.com/39756072/225848595-0face77b-b3d2-4fbc-ad7a-1d593fd7f92f.png)
+
+It is placed in oxidation furnace and it will lead to SiO2 to grow. This process is called LOCOS (LOCal Oxidation of Silicon), to result in following:
+
+![image](https://user-images.githubusercontent.com/39756072/225848703-71952d0f-e342-4423-bff5-56b53f4585a6.png)
+
+Now, Si3N4 stripped using hot phosphoric acid.
+
+![image](https://user-images.githubusercontent.com/39756072/225849098-d2665801-d80a-442d-9f76-795d6d882acb.png)
+
+***
+
+## 3.2.2 Formation of N-well and P-well
+
+***
+
+## 3.2.3 Formation of gate terminal
+
+***
+
+## 3.2.4 Lightly doped drain (LDD) formation
+
+***
+
+## 3.2.5 Source and drain formation
+
+***
+
+## 3.2.6 Local interconnect formation
+
+***
+
+## 3.2.7 Higher level metal formation
+
+***
+
+## 3.2.8 Lab introduction to Sky130 basic layers layout and LEF using inverter
+
+***
+
+## 3.2.9 Lab steps to create std cell layout and extract spice netlist
+
 ***
 
 ***
