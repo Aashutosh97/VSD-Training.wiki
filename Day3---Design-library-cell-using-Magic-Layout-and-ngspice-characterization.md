@@ -252,17 +252,131 @@ Remove photoresistive layer.
 
 ## 3.2.4 Lightly doped drain (LDD) formation
 
+**STEP 5: Lightly doped drain (LDD) formation**
+
+We need P+ P- N for constructing PMOS and similarly N+ N- P for NMOS. The P- and N- are called LDD. Whereas P+ and N+ are source and drain.
+
+There are 2 reasons that we need LDD (P- and N-):
+    1. Hot electron effect
+        > When device size reduces --> electric field increases.
+        > High energy carriers break Si-Si bonds.
+        > Energy becomes so high that it break 3.2eV barrier between SiO2 conduction band.-Si bonds.
+
+    2. Short channel effect
+        > For short channels, drain fields penetrates channel
+        > Thus, it becomes very difficult for gate to control drain and source current.
+
+Create mask and photoresistive layer over n-well. Add Phosphorus (n-type) over p-well.
+
+![image](https://user-images.githubusercontent.com/39756072/225856422-57227fda-0bdd-42b6-943c-9a2d709d5391.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225856493-838f512d-95c6-4839-bc1c-f82eae3917f5.png)
+
+Do same step over n-well as well using Boron.
+
+![image](https://user-images.githubusercontent.com/39756072/225856552-b679c5a2-7d93-4265-9cb9-e85b8b5f31f4.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225856596-b132a6e5-72c3-4a9d-a23c-2827a6f8f5b8.png)
+
+To protect these regions when we will create actual drain and source regions, we need some spacers. To create spacer deposit thick Si3N4 or SiO2 layer over whole substrate.
+
+![image](https://user-images.githubusercontent.com/39756072/225856863-6a9b5bc3-7e4f-45a7-8a44-1c0f405624f5.png)
+
+Do plasma anisotropic etching to remove Si3N4 or SiO2 layer from around gate. These green are side spacers use to protect LDD from drain or source.
+
+![image](https://user-images.githubusercontent.com/39756072/225857009-e5441a5a-0fb4-4267-ab91-2a519ea6a243.png)
+
 ***
 
 ## 3.2.5 Source and drain formation
+
+**STEP 6: Source and Drain formation**
+
+Add small layer of SiO2 to avoid channeling issue.
+
+Channeling issue --> When you do too much ion implantation, if vector velocity of ion matches with that of crystaline structure of p-type susbtrate, ion might go deep to p-substrate.
+
+![image](https://user-images.githubusercontent.com/39756072/225857542-91c2b1cf-0d2e-480f-bc10-cc31ad3b3767.png)
+
+Add photoresist and mask over N-well. Remove mask and implant Arsenic at 75keV.
+
+![image](https://user-images.githubusercontent.com/39756072/225858017-5e3a8162-17b7-4d58-90df-70f9962ca061.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225858337-4a90ae61-6401-4b0b-8657-30f50a43b9c3.png)
+
+Repeat same steps on other side with Boron at 50keV.
+
+![image](https://user-images.githubusercontent.com/39756072/225858394-52385157-0be8-4611-a933-b82567bb7464.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225858429-fdd09b16-73b9-408b-a365-881f166a7377.png)
+
+Put this in high temperature furnace to drive in these layers. This is called high temperature annealing.
+
+![image](https://user-images.githubusercontent.com/39756072/225858631-7a04830b-3db5-4329-b5e6-1d8a29173d3d.png)
 
 ***
 
 ## 3.2.6 Local interconnect formation
 
+**STEP 7: Steps to form contacts and interconnects (local)**
+
+Remove thin oxide layer we deposit earlier using HF.
+
+![image](https://user-images.githubusercontent.com/39756072/225859625-0a058668-44af-4070-baa1-8727d663e95e.png)
+
+We deposit Titanium (Ti) (very low resistivity) on wafer surface using sputtering.
+
+Sputtering --> Argon gas is bombarded on Titanium metal. Therefore, Ti atoms sputter and deposit on substrate.
+
+![image](https://user-images.githubusercontent.com/39756072/225860121-6877baaf-64f3-49ec-b994-f7b07600e0e2.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225860151-89b7b2c3-78e9-478a-86d3-4110b18e147e.png)
+
+Wafer heated at about 650 - 700 degree celsius in N2 ambient for 60 sec. This is done so that titanium react with drain, source and gate. It results in TiSi2 low resistant layer.
+
+![image](https://user-images.githubusercontent.com/39756072/225860505-92fdf52a-1efe-4c5a-984f-be9b6f928108.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225860756-ce52f3cb-7471-4ab5-a694-866bf5f52895.png)
+
+Add mask and photoresistive layer over region where we want pins/contacts.
+
+![image](https://user-images.githubusercontent.com/39756072/225861157-40b1a2ef-8c8d-4b44-b24f-49ad0ea4f566.png)
+
+Remove mask. TiN is etched using RCA cleaning.
+
+RCA solution made of:
+
+    > 5 parts de-ionised water (H2O)
+
+    > 1 part Ammonium hydroxide (NH4OH)
+
+    > 1 part Hydrogen Peroxide (H2O2)
+
+![image](https://user-images.githubusercontent.com/39756072/225861676-093f1d69-4cd5-4566-bfab-c12f0d05f58c.png)
+
+Remove photoresist layer.
+
+![image](https://user-images.githubusercontent.com/39756072/225862052-20131589-91de-4362-acd1-f47731d30e61.png)
+
 ***
 
 ## 3.2.7 Higher level metal formation
+
+**STEP 8: Higher level metal formation**
+
+Our surface is non linear so first we will make it plane. 1um SiO2 layer doped with P or B (Known as phosphosilicate glass or borophosphosilicate glass) deposited on wafer surface. (P used because it takes care of Na+ which float in SiO2 and B used because it helps to reduce temperature).
+
+![image](https://user-images.githubusercontent.com/39756072/225863279-24582d9f-ee57-4751-aa48-7af94653b1b3.png)
+
+Polish the surface to get flat surface. This is called chemical mechanical polishing (CMP).
+
+![image](https://user-images.githubusercontent.com/39756072/225863384-4215f13c-e7c5-45f6-9b32-2b67d16c7360.png)
+
+
+
+![image](https://user-images.githubusercontent.com/39756072/225863857-2c4f99f4-0291-43ee-a2d5-1c842a90ab37.png)
+
+
 
 ***
 
