@@ -66,24 +66,50 @@ Adding liberties to the flow as fastest, slowest and typical.
 
 Clock Gating – We can imagine 2 different types of clock gating one with ‘and’ and other with ‘or’. When using the ‘and’ gate ‘EN’ signal needs to be always ‘High’ whereas in ‘or’ gate the ‘EN’ signal needs to be always ‘Low’.
 
+![image](https://user-images.githubusercontent.com/39756072/225975567-c92ed993-8c38-4042-82c3-88a229c0a179.png)
+
 Now the question arises can be replace the pre-existing buffers in out CTS with an AND gate for performing effective clock gating ? To answer that we need to investigate certain timing characteristics of the cell replaced and the Buffer cell.
+
+![image](https://user-images.githubusercontent.com/39756072/225975620-53ccd313-8d62-4486-9d6c-85d14836a020.png)
 
 In order to replace the cell we need to characterize them and to characterize them VLSi engineers came up with a solution called as Delay Tables.
 
 Delay tables are nothing but delay values of the cell when the input transition time and output load are varied within certain ranges and those are then characterized and saved in the liberty.
 
+![image](https://user-images.githubusercontent.com/39756072/225975673-527c0b18-fd32-4987-bc94-3c5e53dc0186.png)
+
 So, if the delay tables are effectively matching with the updated cell, we can replace the current cells with new ones to which can have a variety of advantages.
 
-***
-
-## 4.1.5 Delay tables usage part 1
-
-
 
 ***
 
-## 4.1.6 Delay tables usage part 2
+## 4.1.5 Lab steps to configure synthesis settings to fix slack and include vsdinv
 
-***
+![image](https://user-images.githubusercontent.com/39756072/225976026-b15f6280-3b93-4273-bdbc-59105bca3903.png)
 
-## 4.1.7 Lab steps to configure synthesis settings to fix slack and include vsdinv
+![image](https://user-images.githubusercontent.com/39756072/225976047-ed6dba75-433d-4837-91c8-04304b7a832f.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225976088-1e54020c-ed5a-4a7f-b481-fa10250778ed.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225976178-e4cd2c23-177d-4912-8153-d9a46720bd9d.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225976209-57785bb9-17b6-49b6-8cc8-705dc74d1b66.png)
+
+Area is 147950.6464 and tns is -3232.44 and wns is -26.53.
+
+Now, we will change the synthesis strategy to "delay 1" and synthesis sizing to 1.
+
+![image](https://user-images.githubusercontent.com/39756072/225976226-3745178b-0d5a-4281-9ea5-7112970593b2.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225976244-07aa6166-b1b3-49f9-baf2-d954cb2b63ac.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225976258-deb2c761-768e-48df-8286-7eff1d64a39b.png)
+
+We can clearly see that slack has improved.
+
+Merged LEF can be seen as and we can see out cell in this:
+
+![image](https://user-images.githubusercontent.com/39756072/225977021-32e3693d-1d30-4aff-8c94-288c07917c58.png)
+
+# 4.2 Timing Analysis with ideal clock using openSTA
+
