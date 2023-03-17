@@ -113,3 +113,29 @@ Merged LEF can be seen as and we can see out cell in this:
 
 # 4.2 Timing Analysis with ideal clock using openSTA
 
+## 4.2.1 Setup timing analysis and introduction to flip-flop setup time
+
+
+## 4.2.2 Introduction to clock jitter and uncertainty
+
+
+## 4.2.3 Lab steps to configure OpenSTA for post-synth timing analysis
+
+![image](https://user-images.githubusercontent.com/39756072/225978781-d9e90cca-6a99-4e8b-8a8f-4f51b02da5f6.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225978800-d18dc701-f305-44d5-a23e-32ae8f6524e7.png)
+
+Copy base.sdc and make necessary changes
+
+![image](https://user-images.githubusercontent.com/39756072/225978843-a645abcd-8983-46e3-8c73-e19c15ad7aaa.png)
+
+Decide synth_cap_load from lib as input pin cap of your driving cell.
+
+![image](https://user-images.githubusercontent.com/39756072/225978913-413e6fa5-2a47-4759-8bd2-209a8a61bf6e.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225978924-0deb12cb-eed9-461f-8c7e-f0272f8eedb3.png)
+
+
+
+## 4.2.4 Lab steps to optimize synthesis to reduce setup violations
+## 4.2.5 Lab steps to do basic timing ECO
