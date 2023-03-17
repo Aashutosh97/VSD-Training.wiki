@@ -327,7 +327,7 @@ In typical IC design flow, we  call the buffers,  flip flops, other logic cells 
 
 ***
 
-## 2.3.2 Circuit design step and Layout design step
+## 2.3.2 Circuit design step and 2.3.3 Layout design step
 
 **Design steps**
 
