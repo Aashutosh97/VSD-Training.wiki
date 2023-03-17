@@ -135,7 +135,62 @@ Decide synth_cap_load from lib as input pin cap of your driving cell.
 
 ![image](https://user-images.githubusercontent.com/39756072/225978924-0deb12cb-eed9-461f-8c7e-f0272f8eedb3.png)
 
+Running stand alone STA
 
+![image](https://user-images.githubusercontent.com/39756072/225979459-a29fae64-2c4c-4339-8660-8d60d6ef9ad0.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225979480-ff1b72e0-a4f9-42d9-bcd2-d876805ea457.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225979491-339db887-f81e-47ad-b5f9-a12b16be7078.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225979521-a281ef06-c859-4eea-a8de-a54924aa347c.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225979539-0756e04e-12fd-4a22-a022-bc0aea0bce51.png)
 
 ## 4.2.4 Lab steps to optimize synthesis to reduce setup violations
+
+Since standalone STA shown 0 wns and tns, we did not do any ECO.
+
+![image](https://user-images.githubusercontent.com/39756072/225980980-0dc2157a-602f-41bf-b46d-6a77b90d8267.png)
+
 ## 4.2.5 Lab steps to do basic timing ECO
+
+We did not do timing ECO as our tns and wns are zero.
+
+
+***
+
+# 4.3 Clock tree synthesis TritonCTS and signal integrity.
+
+## 4.3.3  Lab steps to run CTS using TritonCTS
+
+![image](https://user-images.githubusercontent.com/39756072/225984985-6e4998a8-5946-48d1-9801-7f898c7fb4d1.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225985009-2dbcade1-a918-4a05-bf9d-eb7fd1bd74c9.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225985027-56e41b60-246b-4f7b-b1be-d0db7b648649.png)
+
+run_cts proc looks like this:
+
+![image](https://user-images.githubusercontent.com/39756072/225985365-8b0a192f-b5d1-421c-a06a-5f6f9d54c06c.png)
+
+OpenROAD tool does not have syntehsis, it is done by yosys so no synthesis tcl file
+
+![image](https://user-images.githubusercontent.com/39756072/225985534-4441a6db-036c-492b-b23a-4710a199883d.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225985577-a054498f-5a19-482f-bc87-76f0cccefdbc.png)
+
+or_cts.tcl is in openraod directory inside scripts:
+
+![image](https://user-images.githubusercontent.com/39756072/225985728-b335487f-27cc-4636-853e-a3d35bb25d44.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225985762-1b121396-2a74-4ddc-8cfb-3bef2fe7edcb.png)
+
+Typical lib snapshot:
+
+![image](https://user-images.githubusercontent.com/39756072/225985885-0114c7a7-b7ff-46f1-b889-279bbc0ed042.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225985823-6e28d089-989f-4da2-a5ea-3af1714fe697.png)
+
+## 4.3.4 Lab steps to verify CTS runs
+
