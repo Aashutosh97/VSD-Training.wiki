@@ -301,3 +301,148 @@ We can zoom in to see:
 ![image](https://user-images.githubusercontent.com/39756072/225819992-f5dc72b7-2ff4-4a14-a66b-e33bb157d518.png)
 
 ![image](https://user-images.githubusercontent.com/39756072/225820017-e90deeb8-305c-4d32-9dba-b00ed750a840.png)
+
+
+***
+
+# 2.3 Cell design and characterization flows
+
+## 2.3.1 Inputs for cell design flow
+
+In typical IC design flow, we  call the buffers,  flip flops, other logic cells as standard cells. All the standard cells are present in libraries. Library also contain same functionality cell with different sizes and delay specifications and different Vt also. This helps in leakage recovery.
+
+![image](https://user-images.githubusercontent.com/39756072/225822674-62b76a3d-f18a-421b-a145-4cc97a4714b1.png)
+
+**Inputs to cell design flow**
+
+1. Process design kits (PDKs) by foundary --> It includes DRC and LVS rules. (tech file have rules like lambda based rules)
+
+![image](https://user-images.githubusercontent.com/39756072/225823298-d1626fd8-db5d-4d2a-afc1-1821fab5f197.png)
+
+2. SPICE models (threshold voltage equations, SPICE model parameters etc.)
+
+![image](https://user-images.githubusercontent.com/39756072/225823357-16fc2265-f762-4e1a-84b3-a204ed52b125.png)
+
+3. Library and user-defined specs like cell height, supply voltage, metal layers, pin location, drawn gate-length etc.
+
+***
+
+## 2.3.2 Circuit design step and Layout design step
+
+**Design steps**
+
+1. Circuit design
+
+    > Implement the function using transistor/gates.
+
+    > Model the transistors such a way to meet library requirements. (mostly based on SPICE simulation)
+
+    > Output of circuit design --> CDL (circuit descriptive language)
+
+![image](https://user-images.githubusercontent.com/39756072/225823591-41d40d4a-3e26-426b-92f1-604b7c9933c4.png)
+
+2. Layout design
+
+    > Once you know W/L values of pmos and nmos, next step is to implement these values in layout.
+
+    > Derive pmos and nmos network graph.
+
+![image](https://user-images.githubusercontent.com/39756072/225824083-b6333de0-7b9f-4899-a985-868e309b6173.png)
+
+    > Get the euler's path for the graph
+
+![image](https://user-images.githubusercontent.com/39756072/225824894-844478fb-f624-45d0-a7b9-f59a370967bb.png)
+
+    > After getting the euler's path create stick diagram.
+
+    > Convert the stick diagram to layout while we adhere to the rules given by foundary.
+
+![image](https://user-images.githubusercontent.com/39756072/225824981-28bec1fb-960d-44f8-b6c3-eba71e6c7c10.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225825102-ad280757-ef06-415a-a89e-a5d50812267f.png)
+
+    > Output of this step are:
+
+        1. GDSII --> Layout file
+
+        2. LEF --> width and height of cell
+
+        3. Extracted SPICE netlist (.cir) --> Have parasitics (R and C) of each element
+
+***
+
+## 2.3.4 Typical characterization flow
+
+**Characterization**
+
+> Characterization helps to get timing, noise and power information.
+
+> Outputs of this steps are timing, noise and power.libs, and functions.
+
+> Steps include:
+    
+    1. Read the models.
+
+    2. Read the extracted SPCIE netlist
+ 
+    3. Define/recognize behavior of your cell
+
+    4. Read sub-circuit used in making cell
+
+    5. Attach necessary power sources
+
+    6. Apply stimulus
+
+    7. Necessary output capacitance
+
+    8. Provide necessary simulation command (like .trans .dc .ac etc.)
+
+***
+
+# 2.4 General timing characterization parameters
+
+## 2.4.1 Timing threshold definitions
+
+We will define some variables which are used. These are based on input and output waveform. Let's take inverter waveform.
+
+![image](https://user-images.githubusercontent.com/39756072/225828033-14564398-5970-4716-a252-30cc8a245174.png)
+
+* slew_low_rise_thr --> 20% from 0 for rising
+
+* slew_high_rise_thr --> 20% from 1 that is 80% from 0 for rising
+
+* slew_low_fall_thr --> 20% from 0 for falling
+
+* Slew_high_fall_thr --> 20% from 1 that is 80% from 0 for falling
+
+All 4 are used to calculate slew. Rise variables use to calculate rise slew and fall for fall slew.
+
+Now let's assume another waveform of buffer, red is input and blue is output
+
+![image](https://user-images.githubusercontent.com/39756072/225828333-b17d723d-c429-4a14-bad0-1c1b4e92f1e8.png)
+
+* in_rise_thr --> generally 50%.
+
+* out_rise_thr --> generally 50%
+
+Now consider fall waverofrm
+
+![image](https://user-images.githubusercontent.com/39756072/225828601-26f8e7b0-a6fa-4b1d-ae45-e1ab33da4004.png)
+
+* in_fall_thr --> generally 50%
+
+* out_fall_thr --> generally 50%
+
+All 4 are used to calculate delay. Rise variables use to calculate rise delay and fall for fall delay.
+
+***
+
+## 2.4.2 Propagation delay and transition time
+
+In case we have negative delay coming, it is because of wrong threshold pick. So, picking right value of threshold is necessary (Not always 50%).
+
+Another reason for negative delay is, if you have huge wire delays, so output waveform curve will be very odd. It can lead to negative slew.
+
+***
+
+***
