@@ -15,9 +15,11 @@ First a grid is created. Then source and destination cells are marked. We start 
 ![image](https://user-images.githubusercontent.com/39756072/225892773-9e0aeaff-f75a-4f07-8a6f-a514f2b6b0a4.png)
 
 Possibility 1
+
 ![image](https://user-images.githubusercontent.com/39756072/225892844-9fb1276d-e886-4dd4-b60c-37a00890dd1a.png)
 
 Possibility 2
+
 ![image](https://user-images.githubusercontent.com/39756072/225892925-43323841-5c22-484d-993b-ad7b4e108421.png)
 
 We chose Possibility2 because less turns.
