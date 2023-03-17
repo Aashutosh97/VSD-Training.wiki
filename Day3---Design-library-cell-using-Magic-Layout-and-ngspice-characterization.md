@@ -462,7 +462,21 @@ SPICE file sample
 
 # 3.3 Sky130 Tech File Labs
 
-**SPICE simulation**
+## 3.3.1 Lab steps to create final SPICE deck using Sky130 tech
+
+![image](https://user-images.githubusercontent.com/39756072/225880629-a9d7352e-7de8-46bb-9c7e-5a4d683cdaee.png)
+
+Above is the original SPICE deck dumped out.
+
+We need to make some modifications to the above SPICE deck and create it like below:
+
+![image](https://user-images.githubusercontent.com/39756072/225880816-d1c37ffe-c65f-41c6-88cb-0425657bc93d.png)
+
+***
+
+## 3.3.2 Lab steps to characterize inverter using sky130 model files
+
+Now with the updated SPICE deck we will do simulation
 
 SPICE file:
 
@@ -475,6 +489,132 @@ Earlier load was 0.24fF, so there were some spikes.
 Changing the load to 2fF. Now waveform more crisp.
 
 ![image](https://user-images.githubusercontent.com/39756072/225843917-dcb919d8-f0aa-4d16-a4b9-5b1fcd1ae6b4.png)
+
+Now, we will calculate rise time.
+
+![image](https://user-images.githubusercontent.com/39756072/225882003-216d11bf-4caf-4881-b153-b8045fe27264.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225882023-1d02e2f1-f4f1-4001-aaeb-22274c71d2e9.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225882038-fdf9b834-e4b2-42f6-9866-ba521c3b28fc.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225882256-e34e92ef-ec20-497c-9c72-4ea99c06fee6.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225882444-354df486-4664-4cfb-a480-ec4545dd6495.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225882475-14e38d3a-a5f4-4a9d-a20e-d5dec7ff8c39.png)
+
+RISE DELAY = 0.06ns
+
+![image](https://user-images.githubusercontent.com/39756072/225882503-dc3d8ec5-fd5c-4519-aac3-679c0fbbd530.png)
+
+FALL DELAY = 0.06ns
+
+***
+
+## 3.3.3 Lab introduction to Sky130 pdk's and steps to download labs
+
+![image](https://user-images.githubusercontent.com/39756072/225882826-2e704fab-6b75-4f07-b9a1-0708aeeedd75.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225882903-a3e39b6d-5a60-4d64-b8c7-bbdb2ead7cab.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225882926-f91d43c9-10f3-472e-a31a-6989e235b32f.png)
+
+***
+
+## 3.3.4 Lab introduction to Magic and steps to load Sky130 tech-rules
+
+![image](https://user-images.githubusercontent.com/39756072/225882956-3610dd94-68af-4878-b0d5-3bcd9fb836cd.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225882975-c9e73ac1-6f4c-428f-9216-bd979e327f51.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225882990-ec635507-16ab-430e-b033-a0e57b4f80f5.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225883748-c64bcdcd-ad10-4b13-b934-cfde3f0c7aa2.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225883816-936b1766-9dad-4b38-8695-356e6bf4faec.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225883916-d4b04548-c03d-4f37-97a3-f230bd9da869.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225883943-a7c3f226-87ce-45ac-b9d2-71b7156dc5b9.png)
+
+***
+
+## 3.3.5 Lab exercise to fix poly.9 error in Sky130 tech-file and to implement poly resistor spacing to diff and tap
+
+![image](https://user-images.githubusercontent.com/39756072/225884076-d9ace072-2aaf-4d1e-9eac-f8fdc0d93e7b.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225884113-c37c0894-e881-476c-95d4-758f2055b22f.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225884134-6aa64b87-5052-4055-932d-8ad997d58026.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225884167-c10a12d6-aa4a-4035-a8f0-7a05e1d82a3c.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225884193-9b28b8be-5017-4cc1-a921-ddee0c88610a.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225884214-13272ee9-e8a7-4514-8323-51c6fd1d649b.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225884238-36fa83af-e282-4a11-b708-530a3a7117b9.png)
+
+It is not showing DRC rule violation though it should as 0.21um > 0.15um. So, we will check tech file.
+
+![image](https://user-images.githubusercontent.com/39756072/225884750-38040c81-2db7-40e3-b5e3-44d42dc904fc.png)
+
+We made some changes in tech file
+
+![image](https://user-images.githubusercontent.com/39756072/225884806-8bd63592-ab0a-4b85-96da-4e39f7f4a333.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885101-2c45d426-dfea-472a-b366-450dbfc8d972.png)
+
+***
+
+## 3.3.6 Lab challenge exercise to describe DRC error as geometrical construct
+
+Open nwell.mag
+
+![image](https://user-images.githubusercontent.com/39756072/225885577-8bc745ac-819c-4f6f-b35d-bd6feca55a70.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885599-fce6cf50-0bc2-435f-b5eb-f039653f4014.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885727-fab561c7-26ce-4101-8b0c-4d550d8e3f5a.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885756-b7c7d471-0a13-4b09-8524-80627c90ed7e.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885764-e755b5aa-9084-4263-9c9c-e83ee57fc5ad.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885798-f657f3de-dd1d-45f4-8239-5670571abf64.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885807-fafa079b-c3ad-453c-a91a-2a449e5f9f1c.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885847-6bab93ed-1310-4076-91c9-f552823be807.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885864-215b5397-de0f-4baf-9355-5bdf7144044e.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885886-b0808f7b-ef00-4ba3-a353-036b17d6e616.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225885898-d7faa0df-0e0d-412a-a0e3-84a65adbef67.png)
+
+***
+
+## 3.3.7 Lab challenge to find missing or incorrect rules and fix them
+
+N-well should have n-contact, if not then it should give error. Here error is not coming. So, we will edit tech file and produce the error.
+
+Add following lines to tech file:
+
+![image](https://user-images.githubusercontent.com/39756072/225886326-ca00bc4f-bb5a-4857-8e3a-212b9906e064.png)
+
+Also, make following edits to tech file:
+
+![image](https://user-images.githubusercontent.com/39756072/225886452-6582c9df-41f3-461e-a8d8-33a739687ed3.png)
+
+Now, all Nwell without N-contact are highlighted.
+
+![image](https://user-images.githubusercontent.com/39756072/225887239-0f384966-2076-4d7c-b092-103190cadcd6.png)
+
+Now, we will add ncontact to one of the n well and see that it is no longer highlighted.
+
+![image](https://user-images.githubusercontent.com/39756072/225887326-9e681668-7586-4416-aa48-c96e067eed08.png)
 
 ***
 
