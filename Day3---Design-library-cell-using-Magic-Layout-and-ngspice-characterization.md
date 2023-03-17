@@ -174,9 +174,79 @@ Now, Si3N4 stripped using hot phosphoric acid.
 
 ## 3.2.2 Formation of N-well and P-well
 
+**STEP 3: N-well and P-well formation**
+
+Both well cannot be created at the same time. Protect one region while creating the other one. Allow photoresist to all and mast one region to protect.
+
+![image](https://user-images.githubusercontent.com/39756072/225850005-7c73f030-35c2-4fbe-b88d-47ee574b3d4c.png)
+
+No remove mask. Create p-well. We use Boron (p-type) for p-well using ion implantation. Oxide layer gets slightly damaged by ion implantation.
+
+![image](https://user-images.githubusercontent.com/39756072/225850310-858b881c-81f3-4579-850f-e0d46c130cf0.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225850457-c42800fd-2bb6-480d-bc10-0420d1790591.png)
+
+Now, similarly create N-well using Phosphorus (N-type). This is at 400keV instead of 200keV because P is heavier than B.
+
+![image](https://user-images.githubusercontent.com/39756072/225850641-81c619ca-73ff-4af7-9b5f-f023878860cb.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225850770-54736cd7-2e1e-48c0-851d-a0e6b85725d7.png)
+
+Put it in high temperature furnace to drive in the substrate.
+
+![image](https://user-images.githubusercontent.com/39756072/225851004-cc83ebaf-3102-4377-abb0-c9b94ea555ab.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225851110-19e8a6af-1c69-4944-bae2-8cc1ad133784.png)
+
 ***
 
 ## 3.2.3 Formation of gate terminal
+
+**STEP 4: Formation of Gate**
+
+At gate terminal we control threshold voltage. So it is very important as Vt is turning on voltage. Vt dependent on doping concentration and oxide capacitance. These are 2 important parameters during fabrication. Their dependency can be seen in below snippet:
+
+![image](https://user-images.githubusercontent.com/39756072/225851764-321bd16d-4a91-4587-bfa3-be529c53133f.png)
+
+Add photoresist and mask over N-well. Dose of Boron with 60KeV (low energy because we want on surface only). Dose of Boron is maintained in such a fashion that we attain required doping concentration which depend on Vt.
+
+![image](https://user-images.githubusercontent.com/39756072/225852303-4d6bff3c-2230-460e-a685-43cb181272ba.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225852426-2cafd5e5-6c43-494b-a653-2bb753f5a903.png)
+
+Repeat same step with Arsenic on other half also.
+
+![image](https://user-images.githubusercontent.com/39756072/225852510-c7003306-5823-46b7-a2c1-0de5c2746ef6.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225852624-aeea5f18-624f-4536-9175-75cffb8b9503.png)
+
+Now since our oxide layer gets damaged over the process. So, how to restore it?
+
+Remove oxide layer using HF acid. Then re-grow oxide layer again to give high quality oxide layer. (Around 10nm thick)
+
+![image](https://user-images.githubusercontent.com/39756072/225852987-8b815120-0999-4d81-9095-f10f93da2a65.png)
+
+Oxide cap controlled by oxide thickness. (So, another parameter crucial for Vt).
+
+Now, grow thick polysilicon layer over whole substrate (Around 400nm thick)
+
+![image](https://user-images.githubusercontent.com/39756072/225853059-808b3e77-ce20-46eb-bbd1-d7cb29696c5f.png)
+
+For low resistance, we implant N-type ion (Arsenic or Phosphorus) over whole thing.
+
+![image](https://user-images.githubusercontent.com/39756072/225853330-8a59f3da-fe4a-43b4-a265-0e17a8f388c2.png)
+
+Apply mask and photoresistive where gate needs to be formed.
+
+![image](https://user-images.githubusercontent.com/39756072/225853405-c9be4719-d15e-4e7e-acdc-0198359825ce.png)
+
+Remove mask and excess polysilicon layer.
+
+![image](https://user-images.githubusercontent.com/39756072/225853826-66723031-c293-44cd-a024-8c98c4ef7ab2.png)
+
+Remove photoresistive layer.
+
+![image](https://user-images.githubusercontent.com/39756072/225853894-e1de122e-8867-47d7-b484-641147843c65.png)
 
 ***
 
