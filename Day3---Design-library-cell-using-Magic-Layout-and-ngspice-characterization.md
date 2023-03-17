@@ -372,25 +372,71 @@ Polish the surface to get flat surface. This is called chemical mechanical polis
 
 ![image](https://user-images.githubusercontent.com/39756072/225863384-4215f13c-e7c5-45f6-9b32-2b67d16c7360.png)
 
-
+Add mask and photoresistive layer
 
 ![image](https://user-images.githubusercontent.com/39756072/225863857-2c4f99f4-0291-43ee-a2d5-1c842a90ab37.png)
 
+Remove mask and etch of SiO2. Remove photoresistive layer.
 
+![image](https://user-images.githubusercontent.com/39756072/225864501-d7414a32-c368-4dcc-b339-2570d217073e.png)
+
+Add thin layer of TiN. Because it act as very good addition to SiO2 and good barrier between bottom interconnect and top interconnect.
+
+![image](https://user-images.githubusercontent.com/39756072/225864835-3a2099f1-7aa4-495c-85c3-f74ed4d8ecf1.png)
+
+Add tungsten layer. And again do CMP for polishing.
+
+![image](https://user-images.githubusercontent.com/39756072/225865169-cc728f82-e16a-455e-ab7a-83195f15504e.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225865314-bf17da62-c463-4df8-b74a-ba1da5a1c32c.png)
+
+Add aluminum (Al) layer
+
+![image](https://user-images.githubusercontent.com/39756072/225865423-72e08055-75a8-4889-97a4-dfddb4e8bb33.png)
+
+Add mask and photoresistive layer.
+
+![image](https://user-images.githubusercontent.com/39756072/225865621-5fd11892-bab5-41f0-aa9b-29738597b325.png)
+
+Remove mask and etch off the Al layer.
+
+![image](https://user-images.githubusercontent.com/39756072/225865686-428f3018-664d-4f90-99b1-e44383edc2e1.png)
+
+Remove photoresistive layer.
+
+![image](https://user-images.githubusercontent.com/39756072/225865814-1437f73e-afb2-4ed3-8b49-030740f31b75.png)
+
+Do SiO2 deposition and CMP.
+
+![image](https://user-images.githubusercontent.com/39756072/225865875-ca83f683-8ac9-446a-8938-d372ab131488.png)
+
+Use mask to define contact holes.
+
+![image](https://user-images.githubusercontent.com/39756072/225866100-43af39a2-718d-42e0-bf07-f9b75dd5ce5e.png)
+
+Deposit a thin TiN layer and tungsten contacts.
+
+![image](https://user-images.githubusercontent.com/39756072/225866177-4d082838-92d3-40fe-9dad-3df8de32c792.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225866341-af3be8b4-c4ec-4d95-b378-225c42a300ae.png)
+
+Use a mask to define following pattern.
+
+![image](https://user-images.githubusercontent.com/39756072/225866409-de3102ca-ed44-4ff5-9412-6bb754df03b7.png)
+
+Add a layer of dielectric Si3N4 to protect the chip.
+
+![image](https://user-images.githubusercontent.com/39756072/225866679-207e9d45-132e-46b1-85ef-6026c93057c6.png)
+
+Use final mask to open contact holes in this layer.
+
+![image](https://user-images.githubusercontent.com/39756072/225866877-92bc27db-f97e-420a-be06-511500721d17.png)
+
+Total 16 times mask are used so the whole process is called 16-Mask process.
 
 ***
 
 ## 3.2.8 Lab introduction to Sky130 basic layers layout and LEF using inverter
-
-***
-
-## 3.2.9 Lab steps to create std cell layout and extract spice netlist
-
-***
-
-***
-
-# 3.3 Sky130 Tech File Labs
 
 **SPICE simulation**
 
@@ -405,6 +451,16 @@ Earlier load was 0.24fF, so there were some spikes.
 Changing the load to 2fF. Now waveform more crisp.
 
 ![image](https://user-images.githubusercontent.com/39756072/225843917-dcb919d8-f0aa-4d16-a4b9-5b1fcd1ae6b4.png)
+
+***
+
+## 3.2.9 Lab steps to create std cell layout and extract spice netlist
+
+***
+
+***
+
+# 3.3 Sky130 Tech File Labs
 
 ***
 
