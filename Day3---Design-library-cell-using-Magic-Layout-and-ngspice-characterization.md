@@ -106,12 +106,6 @@ Steps to clone the directory from git and opening already created magic file.
 
 ![image](https://user-images.githubusercontent.com/39756072/225843423-8bd0e20c-a994-4102-a3d8-fe60b77af835.png)
 
-Selecting pmos and nmos layer.
-
-![image](https://user-images.githubusercontent.com/39756072/225843472-63b49121-9ac4-4184-81fd-f53f6c22165d.png)
-
-![image](https://user-images.githubusercontent.com/39756072/225843482-054786f9-a6cf-4490-96d6-2fa6b92c031a.png)
-
 ***
 
 ***
@@ -438,6 +432,36 @@ Total 16 times mask are used so the whole process is called 16-Mask process.
 
 ## 3.2.8 Lab introduction to Sky130 basic layers layout and LEF using inverter
 
+Selecting pmos and nmos layer.
+
+![image](https://user-images.githubusercontent.com/39756072/225843472-63b49121-9ac4-4184-81fd-f53f6c22165d.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225843482-054786f9-a6cf-4490-96d6-2fa6b92c031a.png)
+
+***
+
+## 3.2.9 Lab steps to create std cell layout and extract spice netlist
+
+Do extract all to dump out SPICE file
+
+![image](https://user-images.githubusercontent.com/39756072/225869925-a0773dc1-f66e-440d-956c-a99d2145dd7f.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225870092-1a96c627-bb00-4a53-a533-971cc0151fcb.png)
+
+A spice file is dumped out
+
+![image](https://user-images.githubusercontent.com/39756072/225868986-2263441d-d0ca-4414-9eed-af86ff51d07a.png)
+
+SPICE file sample
+
+![image](https://user-images.githubusercontent.com/39756072/225869012-a3a72f1e-1c7c-469a-b1d4-1ca02db50a89.png)
+
+***
+
+***
+
+# 3.3 Sky130 Tech File Labs
+
 **SPICE simulation**
 
 SPICE file:
@@ -451,16 +475,6 @@ Earlier load was 0.24fF, so there were some spikes.
 Changing the load to 2fF. Now waveform more crisp.
 
 ![image](https://user-images.githubusercontent.com/39756072/225843917-dcb919d8-f0aa-4d16-a4b9-5b1fcd1ae6b4.png)
-
-***
-
-## 3.2.9 Lab steps to create std cell layout and extract spice netlist
-
-***
-
-***
-
-# 3.3 Sky130 Tech File Labs
 
 ***
 
