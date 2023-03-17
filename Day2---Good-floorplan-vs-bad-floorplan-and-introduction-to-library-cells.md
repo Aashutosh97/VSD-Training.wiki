@@ -201,3 +201,103 @@ You can select any cell/layer in the design and do "what" to get it's informatio
 
 
 ***
+
+# 2.2 Library Binding and Placement
+
+## 2.2.1 Netlist binding and initial place design
+
+**Bind netlist with physical cells**
+
+    > Library will have useful information for each cell like:
+
+        1. width and height
+
+        2. Delay (used for timing)
+
+        3. Condition (when conditions)
+
+    > Library have different flavors (based on siez, drive strength Vt, delay etc.) of each cell
+
+![image](https://user-images.githubusercontent.com/39756072/225817374-4b6bbfa1-55d2-43db-bda8-6bc3751f4f02.png)
+
+After shape and size of each particular cell is defined we go to do placement. Placement is done in such a fashion that pre-placed cells are not disturbed. Cells interacting with IO ports are placed close to them. Cells interacting with each other are placed close to each other.
+
+![image](https://user-images.githubusercontent.com/39756072/225817819-d9bdc1f5-4289-487d-bf84-7bb58bc4704a.png)
+
+***
+
+## 2.2.2 Optimize placement using estimated wire-length and capacitance
+
+After roughly placing all the cells in the netlist on floorplan and honoring blockages, at this stage, we estimate wire length and capacitance and, based on that, insert repeaters.
+
+Here Di1 to Dout1 won't need any repeaters as cells are placed at nominal distance.
+
+![image](https://user-images.githubusercontent.com/39756072/225818159-b0a8efe5-180d-45eb-80ee-873657ce0e78.png)
+
+But for Din2 to Dout2, the distance is huge between Din2 and FF1. So, there would be loss of signal. We need repeaters between Din2 to FF1 to remove any loss of signal. Whatever is told by driver, is been successfully retained by the receiver is called signal integrity. So, to maintain signal integrity over large distance, we need repeater buffers. Repeaters are placed as shown.
+
+![image](https://user-images.githubusercontent.com/39756072/225818269-74639370-c659-4350-9cb6-929b49d9a1ee.png)
+
+Repeater insertion will impact area.
+
+***
+
+## 2.2.3 Final placement optimization
+
+We can do abutment of certain cells, it is done for cells which work on high frequency generally. We do this so as to not to waste any delays on wire and pack the logic together in placement.
+
+If there is criss-corss during routing, we do routing with the help of different metal layers.
+
+The final placement of our block looks like this:
+
+![image](https://user-images.githubusercontent.com/39756072/225818787-88ffe006-73a8-4413-8bb0-d5abca3d21d6.png)
+
+Now we do timing analysis at this stage. STA is cleaned before routing because routing will increase the delays and worsens the timing. We check only setup time as no point in doing hold analysis without CTS (0 delay clock path).
+
+***
+
+## 2.2.4 Need for libraries and characterization
+
+A design cycle goes like this: 
+
+1. Logic synthesis
+
+2. Floorplan
+
+3. Placement
+
+4. CTS
+
+5. Routing
+
+6. STA signoff
+
+A common thing across all these steps are gates/cells. And library contain all these cells and their required properties. So, library characterization is done.
+
+***
+
+## 2.2.5 Congestion aware placement using RePlace
+
+After floorplan we run run_placement command.
+
+![image](https://user-images.githubusercontent.com/39756072/225819710-d4166083-c116-4e9a-b0fb-be7ce0dc2851.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225819725-1916b392-fceb-4751-8085-1d5dfdfe1bb6.png)
+
+Log files for placement are created here: 
+
+![image](https://user-images.githubusercontent.com/39756072/225819784-28c109a0-03c4-4e73-b8cf-78807507d08f.png)
+
+A placement DEF is generated in results:
+
+![image](https://user-images.githubusercontent.com/39756072/225819840-e5a728a3-4b1f-47eb-8b06-ff75def14e2c.png)
+
+After placement, we again open magic using placement DEF, and now std cells are placed.
+
+![image](https://user-images.githubusercontent.com/39756072/225819971-2a7b0017-e036-4460-9519-47cd42bd329b.png)
+
+We can zoom in to see:
+
+![image](https://user-images.githubusercontent.com/39756072/225819992-f5dc72b7-2ff4-4a14-a66b-e33bb157d518.png)
+
+![image](https://user-images.githubusercontent.com/39756072/225820017-e90deeb8-305c-4d32-9dba-b00ed750a840.png)
