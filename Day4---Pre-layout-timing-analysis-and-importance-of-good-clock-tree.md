@@ -64,9 +64,21 @@ Adding liberties to the flow as fastest, slowest and typical.
 
 ## 4.1.4 Introduction to delay tables
 
+Clock Gating – We can imagine 2 different types of clock gating one with ‘and’ and other with ‘or’. When using the ‘and’ gate ‘EN’ signal needs to be always ‘High’ whereas in ‘or’ gate the ‘EN’ signal needs to be always ‘Low’.
+
+Now the question arises can be replace the pre-existing buffers in out CTS with an AND gate for performing effective clock gating ? To answer that we need to investigate certain timing characteristics of the cell replaced and the Buffer cell.
+
+In order to replace the cell we need to characterize them and to characterize them VLSi engineers came up with a solution called as Delay Tables.
+
+Delay tables are nothing but delay values of the cell when the input transition time and output load are varied within certain ranges and those are then characterized and saved in the liberty.
+
+So, if the delay tables are effectively matching with the updated cell, we can replace the current cells with new ones to which can have a variety of advantages.
+
 ***
 
 ## 4.1.5 Delay tables usage part 1
+
+
 
 ***
 
